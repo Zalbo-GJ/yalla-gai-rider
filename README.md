@@ -1,31 +1,46 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
+  <img src="docs/hero-light.svg" alt="Yalla Gai Rider: The passenger app for Yalla Gai: book a ride on the map and pay from your wallet." width="100%">
+</picture>
 
-# Yalla Gai Rider
+<p align="center">
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_start-30363d?style=for-the-badge" alt="Quick start"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter"> <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart"> <img src="https://img.shields.io/badge/BLoC-00B4AB?style=flat-square" alt="BLoC"> <img src="https://img.shields.io/badge/Google_Maps-4285F4?style=flat-square&logo=googlemaps&logoColor=white" alt="Google Maps">
+</p>
 
-**The passenger app for Yalla Gai: book a ride on the map and pay from your wallet.**
+<table>
+  <tr>
+    <td width="50%" valign="top">🔐&nbsp; Phone number sign-up with OTP code entry</td>
+    <td width="50%" valign="top">🔎&nbsp; Pick a pickup point and destination on Google Maps, with place search and route lines</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">📍&nbsp; Live location with geolocator and location permissions</td>
+    <td width="50%" valign="top">💳&nbsp; Wallet screen for balance and payments</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">👤&nbsp; Profile and settings, including photo upload</td>
+    <td width="50%" valign="top">📶&nbsp; Offline detection with a retry state</td>
+  </tr>
+</table>
 
-<img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter"> <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart"> <img src="https://img.shields.io/badge/BLoC-00B4AB?style=flat-square" alt="BLoC"> <img src="https://img.shields.io/badge/Google_Maps-4285F4?style=flat-square&logo=googlemaps&logoColor=white" alt="Google Maps">
+<details>
+<summary><b>🧭 How it works</b></summary>
 
-</div>
+```mermaid
+flowchart LR
+  UI[Presentation<br/>widgets + BLoC] --> DO[Domain<br/>use cases]
+  DO --> DA[Data<br/>repositories]
+  DA -->|dio| API[(Backend API)]
+  UI --> MAP[Google Maps<br/>Places + polylines]
+```
 
-<br>
+</details>
 
-<p align="center"><img src="docs/banner.png" alt="Yalla Gai Rider banner with the app logo and onboarding artwork" width="900"></p>
+<a id="-quick-start"></a>
 
-## About
-
-Yalla Gai is a ride-hailing product with three Flutter apps: this rider app, a driver app, and a [supervisor app](https://github.com/Zalbo-GJ/yalla-gai-supervisor) for the operations team. The rider app handles sign-up with phone verification, booking, choosing pickup and destination on Google Maps, the wallet and profile settings.
-
-## Features
-
-- Phone number sign-up with OTP code entry
-- Pick a pickup point and destination on Google Maps, with place search and route lines
-- Live location with geolocator and location permissions
-- Wallet screen for balance and payments
-- Profile and settings, including photo upload
-- Offline detection with a retry state
-
-## Run it locally
+<details>
+<summary><b>🚀 Quick start</b></summary>
 
 ```bash
 git clone https://github.com/Zalbo-GJ/yalla-gai-rider.git
@@ -43,14 +58,20 @@ flutter pub get
 flutter run
 ```
 
-## Key decisions
+</details>
+
+<details>
+<summary><b>🧠 Key decisions</b></summary>
 
 - Each feature is split into `data`, `domain` and `presentation` layers, so screens never talk to the network directly.
 - Use cases return `Either<Failure, T>` (dartz), which makes every error path explicit in the BLoCs instead of relying on try/catch.
 - Dependencies are registered once in `get_it` and injected, which keeps repositories swappable for tests.
 - Shared widgets (buttons, dialogs, shimmer loaders, retry states) live in `core/`, and the supervisor app uses the same set.
 
-## Tech stack
+</details>
+
+<details>
+<summary><b>🧰 Tech stack</b></summary>
 
 | Layer | Tools |
 | --- | --- |
@@ -61,7 +82,10 @@ flutter run
 | Network | dio, internet_connection_checker |
 | Maps | google_maps_flutter, Google Places, flutter_polyline_points, geolocator |
 
-## Project structure
+</details>
+
+<details>
+<summary><b>📁 Project structure</b></summary>
 
 ```text
 lib/
@@ -74,6 +98,6 @@ lib/
     setting/
 ```
 
----
+</details>
 
-<sub>Built by <a href="https://github.com/Zalbo-GJ">Zalbo</a>.</sub>
+<p align="right"><sub>Made by <a href="https://github.com/Zalbo-GJ">Zalbo</a> · more projects on my profile</sub></p>
